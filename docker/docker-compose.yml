@@ -1,0 +1,22 @@
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: bankflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bankflow
+      POSTGRES_PASSWORD: bankflow_dev
+      POSTGRES_DB: bankflow_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - bankflow_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bankflow -d bankflow_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  bankflow_data:

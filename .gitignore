@@ -80,3 +80,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+
+# Generated Prisma client
+apps/api/src/generated/
